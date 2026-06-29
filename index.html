@@ -70,12 +70,45 @@
         <div class="map-shell">
           <div id="trip-map" role="img" aria-label="강릉 2박 3일 여행 동선 지도"></div>
           <aside class="map-panel" aria-label="지도 필터">
-            <h3>표시할 일정</h3>
+            <h3>지도 보기</h3>
             <div class="filter-list">
-              <button class="filter active" data-day="all">전체</button>
+              <button class="filter active" data-day="all">강릉 전체</button>
               <button class="filter" data-day="1">1일차</button>
               <button class="filter" data-day="2">2일차</button>
               <button class="filter" data-day="3">3일차</button>
+              <button class="filter" data-day="ktx">KTX 구간</button>
+            </div>
+            <div class="map-links">
+              <a
+                href="https://www.google.com/maps/dir/?api=1&origin=%EC%83%81%EB%B4%89%EC%97%AD&destination=%EA%B0%95%EB%A6%89%EC%97%AD&travelmode=transit"
+                target="_blank"
+                rel="noreferrer"
+                >구글: 상봉 → 강릉</a
+              >
+              <a
+                href="https://www.google.com/maps/dir/?api=1&origin=%EA%B0%95%EB%A6%89%EC%97%AD&destination=%EB%84%A4%EC%BD%94%EC%8A%A4%ED%85%8C%EC%9D%B4&waypoints=%EA%B0%95%EB%A6%89%EB%B6%88%EA%B3%A0%EA%B8%B0%20%EC%B4%88%EB%8B%B9%EC%A0%90%7C%EA%B0%95%EB%A6%89%EC%A4%91%EC%95%99%EC%8B%9C%EC%9E%A5&travelmode=driving"
+                target="_blank"
+                rel="noreferrer"
+                >구글: 1일차 동선</a
+              >
+              <a
+                href="https://www.google.com/maps/dir/?api=1&origin=%EB%84%A4%EC%BD%94%EC%8A%A4%ED%85%8C%EC%9D%B4&destination=%EB%A3%A8%ED%97%A4%20%ED%92%80%EB%B9%8C%EB%9D%BC%20%EA%B0%95%EB%A6%89&waypoints=%EC%98%A4%EC%A3%BD%ED%97%8C%7C%EA%B2%BD%ED%8F%AC%ED%98%B8%7C%EA%B0%90%EC%9E%90%EB%B0%94%EC%9A%B0%20%EC%9E%A5%EC%B9%BC%EA%B5%AD%EC%88%98&travelmode=driving"
+                target="_blank"
+                rel="noreferrer"
+                >구글: 2일차 동선</a
+              >
+              <a
+                href="https://www.google.com/maps/dir/?api=1&origin=%EB%A3%A8%ED%97%A4%20%ED%92%80%EB%B9%8C%EB%9D%BC%20%EA%B0%95%EB%A6%89&destination=%EA%B0%95%EB%A6%89%EC%97%AD&waypoints=%EC%B9%B4%ED%8E%98%20%ED%88%87%EB%A7%88%EB%A3%A8%7C%EC%95%88%EB%AA%A9%ED%95%B4%EB%B3%80&travelmode=driving"
+                target="_blank"
+                rel="noreferrer"
+                >구글: 3일차 동선</a
+              >
+              <a href="https://map.naver.com/p/search/%EB%84%A4%EC%BD%94%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EA%B0%95%EB%A6%89" target="_blank" rel="noreferrer"
+                >네이버: 네코스테이</a
+              >
+              <a href="https://map.naver.com/p/search/%EB%A3%A8%ED%97%A4%20%ED%92%80%EB%B9%8C%EB%9D%BC%20%EA%B0%95%EB%A6%89" target="_blank" rel="noreferrer"
+                >네이버: 루헤 풀빌라</a
+              >
             </div>
             <dl class="legend">
               <div><dt class="dot dot--rail"></dt><dd>KTX</dd></div>
@@ -83,7 +116,7 @@
               <div><dt class="dot dot--walk"></dt><dd>산책/가벼운 이동</dd></div>
             </dl>
             <p class="note">
-              지도 선은 계획용이다. 실제 길찾기는 각 핀의 네이버지도 링크로 확인.
+              기본 지도는 강릉 안쪽 동선만 보여준다. 실제 길찾기는 위 구글/네이버 버튼을 사용.
             </p>
           </aside>
         </div>

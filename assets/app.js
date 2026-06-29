@@ -120,8 +120,6 @@ const places = {
 
 const dayRoutes = {
   1: [
-    ["home", "sangbong", "taxi"],
-    ["sangbong", "gangneungStation", "rail"],
     ["gangneungStation", "bulgogi", "taxi"],
     ["bulgogi", "market", "taxi"],
     ["market", "nekostay", "taxi"],
@@ -138,7 +136,10 @@ const dayRoutes = {
     ["ruhe", "toetmaru", "taxi"],
     ["toetmaru", "anmok", "taxi"],
     ["anmok", "gangneungStation", "taxi"],
-    ["gangneungStation", "sangbong", "rail"],
+  ],
+  ktx: [
+    ["home", "sangbong", "taxi"],
+    ["sangbong", "gangneungStation", "rail"],
   ],
 };
 
@@ -211,8 +212,10 @@ Object.entries(dayRoutes).forEach(([day, segments]) => {
   });
 });
 
+const gangneungKeys = Object.keys(places).filter((key) => !["home", "sangbong"].includes(key));
+const gangneungBounds = L.latLngBounds(gangneungKeys.map((key) => [places[key].lat, places[key].lng]));
 const allBounds = L.latLngBounds(Object.values(places).map((p) => [p.lat, p.lng]));
-map.fitBounds(allBounds, { padding: [28, 28] });
+renderDay("all");
 
 document.querySelectorAll(".filter").forEach((button) => {
   button.addEventListener("click", () => {
@@ -236,20 +239,22 @@ function renderDay(day) {
 
   const visibleMarkers = [];
   markerRefs.forEach(({ key, day: markerDay, marker }) => {
-    if (day === "all" || day === markerDay || routePlaceKeys.has(key)) {
+    if ((day === "all" && gangneungKeys.includes(key)) || day === markerDay || routePlaceKeys.has(key)) {
       marker.addTo(markerLayer);
       visibleMarkers.push(marker.getLatLng());
     }
   });
 
   routeRefs.forEach(({ day: routeDay, line }) => {
-    if (day === "all" || day === routeDay) {
+    if ((day === "all" && routeDay !== "ktx") || day === routeDay) {
       line.addTo(routeLayer);
     }
   });
 
   if (day === "all") {
-    map.fitBounds(allBounds, { padding: [28, 28] });
+    map.fitBounds(gangneungBounds, { padding: [36, 36] });
+  } else if (day === "ktx") {
+    map.fitBounds(allBounds, { padding: [36, 36] });
   } else if (visibleMarkers.length > 0) {
     map.fitBounds(L.latLngBounds(visibleMarkers), { padding: [48, 48] });
   }
