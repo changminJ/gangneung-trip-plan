@@ -196,7 +196,7 @@ main {
 }
 
 .map-frame {
-  min-height: 620px;
+  height: 620px;
   border: 1px solid var(--line);
   border-radius: 8px;
   box-shadow: var(--shadow);
@@ -207,9 +207,13 @@ main {
 #trip-map {
   display: block;
   width: 100%;
-  min-height: 620px;
   height: 100%;
-  border: 0;
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  font: inherit;
 }
 
 .map-panel {
@@ -251,6 +255,42 @@ main {
 .map-links a:hover {
   border-color: var(--green);
   text-decoration: none;
+}
+
+.route-status {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.trip-marker {
+  border: 3px solid white;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(28, 33, 31, 0.25);
+}
+
+.trip-marker span {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+}
+
+.leaflet-popup-content {
+  min-width: 210px;
+  font-family: inherit;
+}
+
+.leaflet-popup-content h3 {
+  margin-bottom: 6px;
+  font-size: 1rem;
+}
+
+.leaflet-popup-content p {
+  margin-bottom: 8px;
+  color: #4d5752;
+  line-height: 1.5;
 }
 
 .legend {
@@ -403,6 +443,6 @@ footer {
 
   .map-frame,
   #trip-map {
-    min-height: 440px;
+    height: 440px;
   }
 }
